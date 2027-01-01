@@ -22,3 +22,12 @@ jobs:
           python server.py &
           sleep 3
           python smoke.py
+      - name: Build and test the static Docker image
+        run: |
+          docker build -t reglens:ci .
+          docker run -d --rm --name reglens-ci -p 127.0.0.1:8144:8144 reglens:ci
+          trap 'docker stop reglens-ci' EXIT
+          curl --fail --retry 5 --retry-connrefused http://127.0.0.1:8144/ -o /tmp/served.html
+          cmp docs/index.html /tmp/served.html
+          curl --fail http://127.0.0.1:8144/vendor/pdf.worker.min.mjs -o /tmp/worker.mjs
+          cmp docs/vendor/pdf.worker.min.mjs /tmp/worker.mjs
