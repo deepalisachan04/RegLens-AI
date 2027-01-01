@@ -1,0 +1,18 @@
+C01|explicit consent before data collection|prior permission to gather details|ask first before obtaining information|approval before collecting personal data|obtain your affirmative agreement before gathering details
+C02|phone contact list and call logs|access address book|read device files and media|phone history and saved contacts|access handset photos or call records
+C03|refuse specific data collection|deny consent separately for each detail|choose individual categories of information|decline particular data types|opt out of selected fields
+C04|withdraw consent at any time|revoke previously given permission|cancel authorisation|take back your approval|rescind permission and withdraw agreement
+C05|request data deletion|ask to erase personal information|request removal of records|ask us to wipe account details|have your profile removed on request
+C06|explicit consent before sharing with third parties|permission for external disclosure|approval to transfer information to partners|authorise sharing with vendors|allow outside companies to receive information
+S01|store phone number and address|keep income and identity records|retain email and bank details|saved financial and employment details|stored categories include name and salary
+S02|retention period of five years|records kept for months after closure|retain data for years|how long files remain on record|keep documents until expiry
+S03|use data only for lending|solely for identity checks|use restricted to credit assessment|information used exclusively for verification|processing limited to stated purposes
+S04|secure deletion of files|permanently destroy expired data|shred old documents|irreversible wiping of backups|securely erase or overwrite records
+S05|security incident response|investigate a breach|notify users after a data leak|report unauthorised access|contain security incidents and alert customers
+S06|servers hosted in India|data centres on Indian territory|storage location within India|domestic hosting of databases|servers located in Mumbai
+D01|collect name email and phone|personal data includes address and salary|details gathered include contact numbers|we process your identity and account number|information collected includes date of birth
+D02|process information to provide loans|assess eligibility for credit services|verify identity to open an account|use details to deliver a repayment plan|calculate offers for your application
+D03|withdraw consent through settings|revoke permission in the app|visit privacy link to cancel consent|withdraw approval as easily as granting it|change consent via portal
+D04|exercise rights through privacy portal|request correction by visiting link|access personal data in app settings|use website for rights requests|submit a rectification request online
+D05|complain to data protection board|file complaint with board via link|contact board of India for complaints|escalate grievance to board|submit a complaint to data protection board online
+OTHER|welcome to our service|interest rates and loan repayment|customer support hours|terms and conditions|close your account|check your balance|late payment fees|contact office for help|withdraw cash at branch|cancel loan application|download monthly statement

@@ -1,0 +1,36 @@
+C01|+|We seek your express agreement ahead of collecting your personal details.
+C01|+|We ask for your go-ahead before we obtain location coordinates.
+C01|-|You must collect your physical card within 14 days.
+C02|+|The lender reads your phone's call logs at registration.
+C02|+|We cannot view who you have dialled.
+C02|-|You can add our helpline to your address book.
+C03|+|You may refuse consent for individual fields marked optional.
+C03|+|Select which pieces of information you want us to use.
+C03|-|We deny access to personal data to unauthorised staff.
+C04|+|Permission once granted can be revoked via the website.
+C04|+|You are free to change your mind about previously authorised processing.
+C04|-|You may cancel a transfer before the payment clears.
+C05|+|Please write to us to request erasure of your profile.
+C05|+|Tell us if you would like your information wiped from our systems.
+C05|-|Deleting your browser history may cause problems signing in.
+C06|+|We share information with external auditors only with prior explicit consent.
+C06|+|Credit bureaux receive your details once you agree.
+C06|-|We disclose the annual rate to you in the loan agreement.
+S01|+|Your current address and monthly income are retained.
+S01|+|Our database contains your PAN and mobile number.
+S01|-|We keep your information confidential.
+S02|+|Your account records are stored for eight years.
+S02|+|Documentation is preserved for 90 days following settlement.
+S02|-|Your interest rate remains fixed for five years.
+S03|+|Data is used solely to confirm who you are.
+S03|+|Your details will never be employed for marketing.
+S03|-|Use your account number when making a payment.
+S04|+|We permanently destroy duplicate records.
+S04|+|Upon expiration we sanitise all media using multiple overwrites.
+S04|-|Restore your password using the recovery page.
+S05|+|Every security breach is escalated to the risk team.
+S05|+|If hackers obtain information we alert affected borrowers.
+S05|-|Report a missing debit card immediately.
+S06|+|Our production servers are located in Hyderabad, India.
+S06|+|Information resides exclusively in facilities in Chennai.
+S06|-|We are a registered company in India.

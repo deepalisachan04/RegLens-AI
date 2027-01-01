@@ -1,0 +1,36 @@
+C01|+|Before collecting identifiers, we obtain explicit consent.
+C01|+|We require your prior permission to gather financial details.
+C01|-|Our office collects overdue instalments.
+C02|+|We never read your call logs.
+C02|+|The app can see saved contacts on your handset.
+C02|-|We provide a phone number for support.
+C03|+|You can refuse consent for each data type.
+C03|+|Choose individual fields during registration.
+C03|-|We may decline an application.
+C04|+|You can withdraw consent in the app.
+C04|+|You may take back permission.
+C04|-|Customers can withdraw cash from ATMs.
+C05|+|Request deletion of your personal data by mail.
+C05|+|Ask for removal of your profile.
+C05|-|Delete the app from your device.
+C06|+|We seek explicit consent before sharing information with third parties.
+C06|+|We transfer information to vendors with your approval.
+C06|-|Share our referral code with a friend.
+S01|+|We retain your bank account number.
+S01|+|Saved details include employment information.
+S01|-|Keep your passcode private.
+S02|+|We retain loan files for 36 months.
+S02|+|Your files remain on record for seven years.
+S02|-|We store documents in a vault.
+S03|+|Your information is used only to evaluate the application.
+S03|+|Processing is restricted to credit assessment.
+S03|-|Use our mobile app for repayments.
+S04|+|We securely erase data when retention ends.
+S04|+|We shred expired paper files.
+S04|-|You can request deletion of your profile.
+S05|+|We investigate any data breach immediately.
+S05|+|We notify clients about a leak.
+S05|-|Our branch reports monthly figures.
+S06|+|Your financial records are stored only in India.
+S06|+|Our data centres are on Indian territory.
+S06|-|Store the card safely.
