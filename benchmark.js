@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
-const docs=JSON.parse(fs.readFileSync('documents.json','utf8'))
+const docs=JSON.parse(fs.readFileSync(process.argv[2]||'documents.json','utf8'))
 const result={}
 for(const name of ['previous','engine']){
  const run=require('./'+name).audit

@@ -1,0 +1,24 @@
+nbfc|C01,C02|We obtain explicit consent before collecting device information. We never access your call logs or phonebook.
+nbfc|S01,S02,S06|We store bank account identifiers on servers in India. The records are retained for 18 months.
+nbfc|C04,C05|You can revoke consent through your profile. Write to us to request deletion of data.
+nbfc|C06,S03|We use your information only for loan administration. We will ask for explicit consent before sharing details with vendors.
+nbfc|S04,S05|Our security team investigates data leaks. Expired archives are securely erased.
+nbfc||Members can change their registered branch online. Cash withdrawals attract fees. The loan tenure is two years.
+nbfc|C03,C04|You can decline consent for individual fields. Consent cannot be withdrawn once confirmed.
+nbfc|S06|We host encrypted backups in Singapore. Primary servers remain within India.
+nbfc|C02,C06|We read your contact list. We share contact information with collection partners.
+nbfc|S02,S04|We keep documents until the account closes. Paper copies are shredded and digital records permanently deleted.
+nbfc|C01,C03|We seek permission before capturing location. You can refuse permission for each data category.
+nbfc|S01,S03|We retain salary and PAN details. This information is used exclusively for risk assessment.
+nbfc|S05|If a security incident occurs, we alert affected individuals by phone.
+nbfc|C05|Submit a request to erase personal records. We may decline where the law requires preservation.
+nbfc||Use the call button to contact our team. Loan terms change annually. Never disclose your password.
+nbfc|C04|You can withdraw consent. Once activated, you cannot withdraw your consent.
+notice|D01,D02|We collect your address and date of birth. We use these details to verify identity for the account.
+notice|D03,D04|Withdraw consent at https://example.org/stop. For correction requests visit https://example.org/change.
+notice|D05|Lodge complaints with the Data Protection Board using https://example.org/redress.
+notice||Our customer service team is available from Monday to Friday. The board approved this policy in April.
+notice|D01,D03|We process your phone number. You may cancel consent in Settings.
+notice|D02,D04|We assess income to calculate loan eligibility. Write to the privacy team to exercise your rights.
+notice|D01,D05|We collect your salary and occupation. You can escalate a grievance to the Board.
+notice|D03|To revoke permission go to your privacy dashboard. This action takes effect immediately.

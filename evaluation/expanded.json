@@ -1,0 +1,439 @@
+[
+  {
+    "id": "A",
+    "scope": "nbfc",
+    "labels": [
+      "C01",
+      "C04",
+      "S01",
+      "S02"
+    ],
+    "pages": [
+      "After getting your prior permission we gather your salary and employer details. Our records retain your salary for 24 months.",
+      "You may revoke that permission through the dashboard. Instalments fall due on Friday."
+    ]
+  },
+  {
+    "id": "B",
+    "scope": "nbfc",
+    "labels": [
+      "C02",
+      "C03",
+      "C06"
+    ],
+    "pages": [
+      "You decide which data categories to authorise. The app does not read your address book.",
+      "We ask for consent prior to passing your details to a verification partner."
+    ]
+  },
+  {
+    "id": "C",
+    "scope": "nbfc",
+    "labels": [
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "pages": [
+      "Files are hosted on servers in Pune. At expiry we destroy paper files with a cross-cut shredder. In the event of unauthorised access, we launch an investigation."
+    ]
+  },
+  {
+    "id": "D",
+    "scope": "nbfc",
+    "labels": [
+      "C05",
+      "S03"
+    ],
+    "pages": [
+      "We use your transaction data exclusively to prepare your repayment calendar. To have your account erased, contact the help desk. You may cancel a scheduled repayment within 24 hours."
+    ]
+  },
+  {
+    "id": "E",
+    "scope": "nbfc",
+    "labels": [],
+    "pages": [
+      "Service centres in India operate six days a week. Call us to request a new card. You may withdraw up to 20,000 rupees daily. Loans are available for three years."
+    ]
+  },
+  {
+    "id": "F",
+    "scope": "nbfc",
+    "labels": [
+      "C04",
+      "C06",
+      "S05"
+    ],
+    "pages": [
+      "You may withdraw consent online. Our partners receive identity information once you approve.",
+      "Once issued, consent cannot be withdrawn. We will let you know if your information is compromised."
+    ]
+  },
+  {
+    "id": "G",
+    "scope": "nbfc",
+    "labels": [
+      "C02",
+      "S01",
+      "S02",
+      "S06"
+    ],
+    "pages": [
+      "Your call history is inaccessible to this application. Our databases hold your email address. The retention period ends when you close the account.",
+      "All production workloads run in domestic data centres."
+    ]
+  },
+  {
+    "id": "H",
+    "scope": "nbfc",
+    "labels": [
+      "C01",
+      "C03",
+      "C05",
+      "S04"
+    ],
+    "pages": [
+      "We ask before gathering any personal information. You may reject each optional field independently.",
+      "Email support to request removal of your records. Backups are purged automatically."
+    ]
+  },
+  {
+    "id": "I",
+    "scope": "nbfc",
+    "labels": [
+      "S03",
+      "S05"
+    ],
+    "pages": [
+      "We will not use personal information for advertising. Security incidents trigger a review by our response team. Pay only through the official application."
+    ]
+  },
+  {
+    "id": "J",
+    "scope": "nbfc",
+    "labels": [
+      "S02",
+      "S06"
+    ],
+    "pages": [
+      "We keep files as long as your account is active. These files are held in the United Kingdom. Rates remain unchanged for two years."
+    ]
+  },
+  {
+    "id": "K",
+    "scope": "notice",
+    "labels": [
+      "D01",
+      "D02",
+      "D03"
+    ],
+    "pages": [
+      "We collect your salary and your phone number. We process these details to calculate a credit limit. Revoke permission at https://example.org/settings."
+    ]
+  },
+  {
+    "id": "L",
+    "scope": "notice",
+    "labels": [
+      "D04",
+      "D05"
+    ],
+    "pages": [
+      "Submit correction requests through https://example.org/rights. Escalate complaints to the Data Protection Board via https://example.org/board."
+    ]
+  },
+  {
+    "id": "M",
+    "scope": "notice",
+    "labels": [
+      "D01",
+      "D02",
+      "D04"
+    ],
+    "pages": [
+      "Personal data includes your email and full name. We use this information to open a payment account.",
+      "You may exercise your rights at our online help centre."
+    ]
+  },
+  {
+    "id": "N",
+    "scope": "notice",
+    "labels": [],
+    "pages": [
+      "Our board of directors meets monthly. Contact the lender to complain about repayment delays. Cash withdrawal charges may apply."
+    ]
+  },
+  {
+    "id": "O",
+    "scope": "notice",
+    "labels": [
+      "D03",
+      "D05"
+    ],
+    "pages": [
+      "To retract your consent, visit the app. The Data Protection Board handles escalated grievances."
+    ]
+  },
+  {
+    "id": "P",
+    "scope": "notice",
+    "labels": [
+      "D01",
+      "D02"
+    ],
+    "pages": [
+      "The applicant supplies their date of birth and PAN. These details enable us to verify identity for a new account."
+    ]
+  },
+  {
+    "id": "X01",
+    "scope": "nbfc",
+    "labels": [
+      "C01",
+      "C02"
+    ],
+    "pages": [
+      "We obtain explicit consent before collecting device information. We never access your call logs or phonebook."
+    ]
+  },
+  {
+    "id": "X02",
+    "scope": "nbfc",
+    "labels": [
+      "S01",
+      "S02",
+      "S06"
+    ],
+    "pages": [
+      "We store bank account identifiers on servers in India. The records are retained for 18 months."
+    ]
+  },
+  {
+    "id": "X03",
+    "scope": "nbfc",
+    "labels": [
+      "C04",
+      "C05"
+    ],
+    "pages": [
+      "You can revoke consent through your profile. Write to us to request deletion of data."
+    ]
+  },
+  {
+    "id": "X04",
+    "scope": "nbfc",
+    "labels": [
+      "C06",
+      "S03"
+    ],
+    "pages": [
+      "We use your information only for loan administration. We will ask for explicit consent before sharing details with vendors."
+    ]
+  },
+  {
+    "id": "X05",
+    "scope": "nbfc",
+    "labels": [
+      "S04",
+      "S05"
+    ],
+    "pages": [
+      "Our security team investigates data leaks. Expired archives are securely erased."
+    ]
+  },
+  {
+    "id": "X06",
+    "scope": "nbfc",
+    "labels": [],
+    "pages": [
+      "Members can change their registered branch online. Cash withdrawals attract fees. The loan tenure is two years."
+    ]
+  },
+  {
+    "id": "X07",
+    "scope": "nbfc",
+    "labels": [
+      "C03",
+      "C04"
+    ],
+    "pages": [
+      "You can decline consent for individual fields. Consent cannot be withdrawn once confirmed."
+    ]
+  },
+  {
+    "id": "X08",
+    "scope": "nbfc",
+    "labels": [
+      "S06"
+    ],
+    "pages": [
+      "We host encrypted backups in Singapore. Primary servers remain within India."
+    ]
+  },
+  {
+    "id": "X09",
+    "scope": "nbfc",
+    "labels": [
+      "C02",
+      "C06"
+    ],
+    "pages": [
+      "We read your contact list. We share contact information with collection partners."
+    ]
+  },
+  {
+    "id": "X10",
+    "scope": "nbfc",
+    "labels": [
+      "S02",
+      "S04"
+    ],
+    "pages": [
+      "We keep documents until the account closes. Paper copies are shredded and digital records permanently deleted."
+    ]
+  },
+  {
+    "id": "X11",
+    "scope": "nbfc",
+    "labels": [
+      "C01",
+      "C03"
+    ],
+    "pages": [
+      "We seek permission before capturing location. You can refuse permission for each data category."
+    ]
+  },
+  {
+    "id": "X12",
+    "scope": "nbfc",
+    "labels": [
+      "S01",
+      "S03"
+    ],
+    "pages": [
+      "We retain salary and PAN details. This information is used exclusively for risk assessment."
+    ]
+  },
+  {
+    "id": "X13",
+    "scope": "nbfc",
+    "labels": [
+      "S05"
+    ],
+    "pages": [
+      "If a security incident occurs, we alert affected individuals by phone."
+    ]
+  },
+  {
+    "id": "X14",
+    "scope": "nbfc",
+    "labels": [
+      "C05"
+    ],
+    "pages": [
+      "Submit a request to erase personal records. We may decline where the law requires preservation."
+    ]
+  },
+  {
+    "id": "X15",
+    "scope": "nbfc",
+    "labels": [],
+    "pages": [
+      "Use the call button to contact our team. Loan terms change annually. Never disclose your password."
+    ]
+  },
+  {
+    "id": "X16",
+    "scope": "nbfc",
+    "labels": [
+      "C04"
+    ],
+    "pages": [
+      "You can withdraw consent. Once activated, you cannot withdraw your consent."
+    ]
+  },
+  {
+    "id": "X17",
+    "scope": "notice",
+    "labels": [
+      "D01",
+      "D02"
+    ],
+    "pages": [
+      "We collect your address and date of birth. We use these details to verify identity for the account."
+    ]
+  },
+  {
+    "id": "X18",
+    "scope": "notice",
+    "labels": [
+      "D03",
+      "D04"
+    ],
+    "pages": [
+      "Withdraw consent at https://example.org/stop. For correction requests visit https://example.org/change."
+    ]
+  },
+  {
+    "id": "X19",
+    "scope": "notice",
+    "labels": [
+      "D05"
+    ],
+    "pages": [
+      "Lodge complaints with the Data Protection Board using https://example.org/redress."
+    ]
+  },
+  {
+    "id": "X20",
+    "scope": "notice",
+    "labels": [],
+    "pages": [
+      "Our customer service team is available from Monday to Friday. The board approved this policy in April."
+    ]
+  },
+  {
+    "id": "X21",
+    "scope": "notice",
+    "labels": [
+      "D01",
+      "D03"
+    ],
+    "pages": [
+      "We process your phone number. You may cancel consent in Settings."
+    ]
+  },
+  {
+    "id": "X22",
+    "scope": "notice",
+    "labels": [
+      "D02",
+      "D04"
+    ],
+    "pages": [
+      "We assess income to calculate loan eligibility. Write to the privacy team to exercise your rights."
+    ]
+  },
+  {
+    "id": "X23",
+    "scope": "notice",
+    "labels": [
+      "D01",
+      "D05"
+    ],
+    "pages": [
+      "We collect your salary and occupation. You can escalate a grievance to the Board."
+    ]
+  },
+  {
+    "id": "X24",
+    "scope": "notice",
+    "labels": [
+      "D03"
+    ],
+    "pages": [
+      "To revoke permission go to your privacy dashboard. This action takes effect immediately."
+    ]
+  }
+]

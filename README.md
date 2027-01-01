@@ -103,3 +103,9 @@ We manually chose 12 relevant excerpts from three public documents to exercise r
 - [Bajaj Finance retention guidance](https://www.bajajfinserv.in/data-retention-guidelines) — opening description and three relationship rows.
 
 Public text is excluded from the package. The regression suite uses original synthetic examples.
+
+### Expanded regression set
+
+[40 synthetic documents and reviewer form](evaluation/README.md) · [Full error list](evaluation/results.json)
+
+On 382 document-topic pairs the engine retrieved 73 of 76 labelled topics with two false positives (97.3% precision, 96.1% recall, 96.7% F1). This includes the original 16 documents. All labels were prepared during development. The included blind review form is unfilled and independent validation is pending.
