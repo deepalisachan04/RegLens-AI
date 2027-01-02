@@ -307,7 +307,7 @@
       "f1": 0.9056603773584906
     }
   },
-  "engine": {
+  "v05": {
     "all": {
       "tp": 73,
       "fp": 2,
@@ -393,6 +393,76 @@
       "precision": 1,
       "recall": 0.9583333333333334,
       "f1": 0.9787234042553191
+    }
+  },
+  "v06": {
+    "all": {
+      "tp": 76,
+      "fp": 0,
+      "tn": 306,
+      "fn": 0,
+      "quotes": 79,
+      "errors": [],
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "nbfc": {
+      "tp": 52,
+      "fp": 0,
+      "tn": 260,
+      "fn": 0,
+      "quotes": 55,
+      "errors": [],
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "notice": {
+      "tp": 24,
+      "fp": 0,
+      "tn": 46,
+      "fn": 0,
+      "quotes": 24,
+      "errors": [],
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  },
+  "engine": {
+    "all": {
+      "tp": 76,
+      "fp": 0,
+      "tn": 306,
+      "fn": 0,
+      "quotes": 79,
+      "errors": [],
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "nbfc": {
+      "tp": 52,
+      "fp": 0,
+      "tn": 260,
+      "fn": 0,
+      "quotes": 55,
+      "errors": [],
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "notice": {
+      "tp": 24,
+      "fp": 0,
+      "tn": 46,
+      "fn": 0,
+      "quotes": 24,
+      "errors": [],
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
     }
   }
 }

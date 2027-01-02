@@ -62,3 +62,29 @@ console.log('Conflict, ranking and input checks passed')
 assert(audit(['Records | During the tenure of the relationship and seven years after cessation.'])[7].evidence.length)
 assert(audit(['I would like to delete my personal data.'])[4].evidence.length)
 assert(!audit(['Loan tenure is four years.'])[7].evidence.length)
+
+const regression = require('./evaluation/expanded.json')
+for (const [doc, topic, expected] of [
+ ['B','C06',true], ['C','S02',false], ['J','S06',true],
+ ['P','D01',true], ['X09','C01',false], ['X09','C06',true]
+]) {
+ const {pages,scope} = regression.find(d=>d.id===doc)
+ const row = audit(pages, scope).find(r=>r.id===topic)
+ assert.equal(row.evidence.length>0, expected, doc+' '+topic)
+}
+console.log('v0.6 regression checks passed')
+
+for(const [id,topic,want] of [['H04','C06',true],['H05','C06',true],['H22','S02',false],['H57','D01',true]]){
+ const d=require('./evaluation/fresh.json').find(x=>x.id===id)
+ assert.equal(!!audit(d.pages,d.scope).find(r=>r.id===topic).evidence.length,want,id)
+}
+for(const [text,id,want] of [
+ ['We provide details to our internal collection team.','C06',false],
+ ['Our recovery agency organises workshops.','C06',false],
+ ['We shred files after seven years.','S02',true],
+ ['The signup form is unavailable.','D01',false],
+ ['Mandatory fields include your email.','D01',true]
+]){
+ assert.equal(!!audit([text],id[0]==='D'?'notice':'nbfc').find(r=>r.id===id).evidence.length,want,text)
+}
+console.log('v0.7 retrieval checks passed')

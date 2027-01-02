@@ -4,6 +4,22 @@
 
 Find relevant passages across 12 RBI digital lending topics or 5 DPDP notice readiness topics. Expand a finding to see its source, select **Locate in source** to highlight the passage, then record a human assessment. The app flags conflicting statements for review. It cannot certify compliance.
 
+### Version 0.7
+
+[Watch the 48-second walkthrough](./docs/RegLens-Walkthrough.mp4) · [Public policy checks and local model results](evaluation/field-check.md)
+
+**Compare policies** · Select Set as baseline. Edit a clause or import a replacement, keep the same review type and screen again. Expand a changed topic to inspect before and after excerpts. Comparison covers status, conflict flags and up to five distinct excerpts per topic, not every edit. Clearing the editor keeps the baseline until you remove it or reload. Exported reports can include both versions.
+
+**Scanned documents** · Start the local server below. Install Poppler and Tesseract with English language data. Verify that pdftoppm and tesseract are on PATH. Import a PDF with up to eight image-only pages. The server reads native text first and uses OCR only on pages with no extracted text. Pages with a small text layer may still need manual transcription. Check names, dates and negations before using findings. GitHub Pages supports text PDFs and TXT. Standalone HTML accepts pasted text and TXT.
+
+**Local model trial** · Optionally install llama-cpp-python 0.3.38 and use a trusted local GGUF. Run python check_model.py PATH_TO_GGUF for three synthetic examples. Set REGLENS_GGUF to an absolute model path before starting the server to enable this adapter instead of Ollama. Model weights are excluded. The tested small model abstained after disagreements on all three examples. Keep model advice optional.
+
+**Verification** · Run python test_scan.py with the OCR tools installed. Run python test_compare.py with the local server running and Chromium available. The benchmark now preserves v0.6 as v06.js. All 104 synthetic examples were used in development.
+
+### Version 0.6 · historical retrieval evaluation
+
+On 64 new synthetic examples, topic retrieval errors fell from 17 to 4 compared with v0.5. All five known errors on the original 40 examples were corrected. The 104 documents are developer-labelled. [Methods, limitations and remaining errors](evaluation/README.md) · [Review worksheet](evaluation/review104.csv)
+
 ### Try it in 30 seconds
 
 1. Open the demo and expand **Consent withdrawal**.
@@ -33,7 +49,7 @@ To serve the same demo locally, run `python -m http.server 8144 --directory docs
 
 ### Plain HTML alternative
 
-Open the generated RegLens-v0.5.html for TXT or pasted text in a modern browser. No install or paid service needed. Choose a review type, load the sample, expand a finding and select **Locate in source**. Edit the text and screen again. Try “You may take back permission.” under RBI consent withdrawal. Reports contain verbatim text and may be sensitive. Screening aid only. Seek qualified legal advice before acting.
+Open the generated RegLens-v0.7.html for TXT or pasted text in a modern browser. No install or paid service needed. Choose a review type, load the sample, expand a finding and select **Locate in source**. Edit the text and screen again. Try “You may take back permission.” under RBI consent withdrawal. Reports contain verbatim text and may be sensitive. Screening aid only. Seek qualified legal advice before acting.
 
 ## Review scope as of 1 January 2027
 
@@ -48,7 +64,7 @@ Extract the archive. In the project folder with Python 3.12 installed run
     .venv\Scripts\python -m pip install -r requirements.txt
     .venv\Scripts\python server.py
 
-Visit http://127.0.0.1:8133/ and use Import TXT or PDF. Stop with Ctrl+C. Trusted redacted files only. No parser isolation or OCR. Keep the server private. Limits are 3 MB, 30 readable pages, 100,000 characters and 3,500 clauses. Verify extracted text manually.
+Visit http://127.0.0.1:8133/ and use Import TXT or PDF. Stop with Ctrl+C. Trusted redacted files only. No parser isolation. Keep the server private. Limits are 3 MB, 30 readable pages, 100,000 characters and 3,500 clauses. Verify extracted text manually.
 
 ## What the report means
 
@@ -60,18 +76,18 @@ The engine splits lines and sentences, checks contextual patterns, and computes 
 
 For optional API and model review install Node.js 20+ in addition to Python. The UI remains usable without these services. After starting the server, POST application/json to http://127.0.0.1:8133/v1/audits with {"scope":"nbfc","pages":["You can withdraw consent."]}. Use "notice" to run DPDP readiness checks. Responses are synchronous and not saved. POST /extract takes raw PDF from the same origin. No URL fetching or public access is needed.
 
-For an optional second opinion, use an offline Ollama instance on 127.0.0.1 port 11434 with cloud features disabled. In PowerShell set $env:REGLENS_LOCAL_MODEL to the name of an installed local model before starting the server. Press Run local AI review and verification after screening. The /v1/review route re-runs retrieval then passes excerpts for each topic to the model. The adapter uses evidence indexes, rejects invalid responses and preserves the original screening. Review suggestions may be inaccurate or influenced by document instructions. Use only redacted samples. A local model is not included. Tests covered stubbed responses, invalid indexes and disabled-service handling. No live generation test was possible. The CLI alternative is python review.py reglens-report.json --model MODEL_NAME.
+For an optional second opinion, use an offline Ollama instance on 127.0.0.1 port 11434 with cloud features disabled. In PowerShell set $env:REGLENS_LOCAL_MODEL to the name of an installed local model before starting the server. Press Run local AI review and verification after screening. The /v1/review route re-runs retrieval then passes excerpts for each topic to the model. The adapter uses evidence indexes, rejects invalid responses and preserves the original screening. Review suggestions may be inaccurate or influenced by document instructions. Use only redacted samples. A local model is not included. Tests covered stubbed responses, invalid indexes and disabled-service handling. The Ollama route was tested with stubs. See the separate GGUF trials above. The CLI alternative is python review.py reglens-report.json --model MODEL_NAME.
 
 ## Evaluation
 
-The original 36 challenge cases were used for development. They cannot establish performance on new documents. The comparison below comes from 16 separate author-labelled fictional documents in documents.json, 10 for RBI and 6 for DPDP. Each applicable document-topic pair counts once. Any returned candidate is a positive, even a Review result. The comparison uses the frozen 0.2 engine in previous.js and 0.5 in engine.js.
+The original 36 challenge cases were used for development. They cannot establish performance on new documents. The comparison below comes from 16 separate author-labelled fictional documents in documents.json, 10 for RBI and 6 for DPDP. Each applicable document-topic pair counts once. Any returned candidate is a positive, even a Review result. The comparison uses the frozen 0.2 engine in previous.js and 0.5 in v05.js.
 
 | Topic retrieval | True positives | False positives | Missed | True negatives | Precision | Recall | F1 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 0.2 | 32 | 8 | 7 | 103 | 80.0% | 82.1% | 81.0% |
 | 0.5 | 36 | 1 | 3 | 110 | 97.3% | 92.3% | 94.7% |
 
-All 39 returned excerpts in 0.5 were exact source substrings. This does not measure whether each quote supports a legal conclusion. Errors include missing a partner transfer (B), treating expiry and destruction as retention evidence (C), missing UK storage (J) and missing data supplied by an applicant (P). Benchmark labels are internal and the documents are short. Real policies, OCR, complex exceptions and cross-document analysis remain unvalidated. No general compliance accuracy claim is supported.
+All 39 returned excerpts in 0.5 were exact source substrings. This does not measure whether each quote supports a legal conclusion. The historical v0.5 errors include missing a partner transfer (B), treating expiry and destruction as retention evidence (C), missing UK storage (J) and missing data supplied by an applicant (P). Benchmark labels are internal and the documents are short. Real policies, OCR, complex exceptions and cross-document analysis remain unvalidated. No general compliance accuracy claim is supported.
 
 ## Reproduction
 
@@ -108,4 +124,4 @@ Public text is excluded from the package. The regression suite uses original syn
 
 [40 synthetic documents and reviewer form](evaluation/README.md) · [Full error list](evaluation/results.json)
 
-On 382 document-topic pairs the engine retrieved 73 of 76 labelled topics with two false positives (97.3% precision, 96.1% recall, 96.7% F1). This includes the original 16 documents. All labels were prepared during development. The included blind review form is unfilled and independent validation is pending.
+On 382 document-topic pairs v0.5 retrieved 73 of 76 labelled topics with two false positives (97.3% precision, 96.1% recall, 96.7% F1). This includes the original 16 documents. All labels were prepared during development. The included blind review form is unfilled and independent validation is pending.

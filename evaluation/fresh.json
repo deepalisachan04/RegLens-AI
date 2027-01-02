@@ -1,0 +1,634 @@
+[
+  {
+    "id": "H01",
+    "scope": "nbfc",
+    "labels": [
+      "C01",
+      "C06"
+    ],
+    "pages": [
+      "Before we gather personal information, we ask for permission. We pass the information to an external auditor."
+    ]
+  },
+  {
+    "id": "H02",
+    "scope": "nbfc",
+    "labels": [
+      "C06"
+    ],
+    "pages": [
+      "The lender passes applicant details to its accounting partner."
+    ]
+  },
+  {
+    "id": "H03",
+    "scope": "nbfc",
+    "labels": [
+      "C06"
+    ],
+    "pages": [
+      "Your records are passed to a third party for validation."
+    ]
+  },
+  {
+    "id": "H04",
+    "scope": "nbfc",
+    "labels": [
+      "C06"
+    ],
+    "pages": [
+      "We send your information to a debt collection agency."
+    ]
+  },
+  {
+    "id": "H05",
+    "scope": "nbfc",
+    "labels": [
+      "C01",
+      "C06"
+    ],
+    "pages": [
+      "We collect phone numbers and share these details with collection agents."
+    ]
+  },
+  {
+    "id": "H06",
+    "scope": "nbfc",
+    "labels": [
+      "C01"
+    ],
+    "pages": [
+      "Location data is collected after you agree."
+    ]
+  },
+  {
+    "id": "H07",
+    "scope": "nbfc",
+    "labels": [
+      "C01",
+      "C03"
+    ],
+    "pages": [
+      "We ask before obtaining your income details. You may refuse permission for each category."
+    ]
+  },
+  {
+    "id": "H08",
+    "scope": "nbfc",
+    "labels": [
+      "C02",
+      "C03"
+    ],
+    "pages": [
+      "You may deny consent to specific fields. We cannot read your call history."
+    ]
+  },
+  {
+    "id": "H09",
+    "scope": "nbfc",
+    "labels": [
+      "C02"
+    ],
+    "pages": [
+      "The mobile app reads numbers from the phonebook to suggest referees."
+    ]
+  },
+  {
+    "id": "H10",
+    "scope": "nbfc",
+    "labels": [
+      "C02"
+    ],
+    "pages": [
+      "We do not access photographs in the handset gallery."
+    ]
+  },
+  {
+    "id": "H11",
+    "scope": "nbfc",
+    "labels": [
+      "C04",
+      "C05"
+    ],
+    "pages": [
+      "You can withdraw consent in the app. Ask us to erase your account records."
+    ]
+  },
+  {
+    "id": "H12",
+    "scope": "nbfc",
+    "labels": [
+      "C04"
+    ],
+    "pages": [
+      "Permission, once given, is irrevocable."
+    ]
+  },
+  {
+    "id": "H13",
+    "scope": "nbfc",
+    "labels": [
+      "C05"
+    ],
+    "pages": [
+      "For removal of personal details, write to the support desk."
+    ]
+  },
+  {
+    "id": "H14",
+    "scope": "nbfc",
+    "labels": [
+      "C04",
+      "C06"
+    ],
+    "pages": [
+      "We transmit personal information to vendors. You may cancel your consent by letter."
+    ]
+  },
+  {
+    "id": "H15",
+    "scope": "nbfc",
+    "labels": [
+      "S01",
+      "S02"
+    ],
+    "pages": [
+      "We retain email addresses for six months following closure."
+    ]
+  },
+  {
+    "id": "H16",
+    "scope": "nbfc",
+    "labels": [
+      "S01",
+      "S06"
+    ],
+    "pages": [
+      "Your salary records are held in France."
+    ]
+  },
+  {
+    "id": "H17",
+    "scope": "nbfc",
+    "labels": [
+      "S06"
+    ],
+    "pages": [
+      "Your data is kept within the Netherlands."
+    ]
+  },
+  {
+    "id": "H18",
+    "scope": "nbfc",
+    "labels": [
+      "S06"
+    ],
+    "pages": [
+      "Application files are stored in the United Arab Emirates."
+    ]
+  },
+  {
+    "id": "H19",
+    "scope": "nbfc",
+    "labels": [
+      "S02",
+      "S06"
+    ],
+    "pages": [
+      "Records are held in ireland for five years."
+    ]
+  },
+  {
+    "id": "H20",
+    "scope": "nbfc",
+    "labels": [
+      "S06"
+    ],
+    "pages": [
+      "All encrypted data resides in Toronto."
+    ]
+  },
+  {
+    "id": "H21",
+    "scope": "nbfc",
+    "labels": [
+      "S02",
+      "S04"
+    ],
+    "pages": [
+      "We retain records until expiry. On expiry our staff securely destroy the files."
+    ]
+  },
+  {
+    "id": "H22",
+    "scope": "nbfc",
+    "labels": [
+      "S04"
+    ],
+    "pages": [
+      "At expiry, paper documents go through a shredder."
+    ]
+  },
+  {
+    "id": "H23",
+    "scope": "nbfc",
+    "labels": [
+      "S02"
+    ],
+    "pages": [
+      "We preserve the application file for the duration of the contract."
+    ]
+  },
+  {
+    "id": "H24",
+    "scope": "nbfc",
+    "labels": [
+      "S03"
+    ],
+    "pages": [
+      "Personal information is used solely for fraud detection."
+    ]
+  },
+  {
+    "id": "H25",
+    "scope": "nbfc",
+    "labels": [
+      "S03",
+      "S05"
+    ],
+    "pages": [
+      "We never use personal information for advertising. Our team reports security incidents."
+    ]
+  },
+  {
+    "id": "H26",
+    "scope": "nbfc",
+    "labels": [
+      "S05"
+    ],
+    "pages": [
+      "A suspected breach triggers containment and an internal investigation."
+    ]
+  },
+  {
+    "id": "H27",
+    "scope": "nbfc",
+    "labels": [
+      "S02",
+      "S04"
+    ],
+    "pages": [
+      "After seven years we permanently delete dormant customer records."
+    ]
+  },
+  {
+    "id": "H28",
+    "scope": "nbfc",
+    "labels": [
+      "S01",
+      "S02",
+      "S06"
+    ],
+    "pages": [
+      "We store bank account details in Mumbai. We keep the records for 90 days."
+    ]
+  },
+  {
+    "id": "H29",
+    "scope": "nbfc",
+    "labels": [
+      "C06",
+      "S03"
+    ],
+    "pages": [
+      "Data is used only for verification. No vendor receives your personal data."
+    ]
+  },
+  {
+    "id": "H30",
+    "scope": "nbfc",
+    "labels": [
+      "C03",
+      "C04"
+    ],
+    "pages": [
+      "You can decline consent to individual data fields. You may also take back permission later."
+    ]
+  },
+  {
+    "id": "H31",
+    "scope": "nbfc",
+    "labels": [],
+    "pages": [
+      "Our collection partners attend a quarterly workshop."
+    ]
+  },
+  {
+    "id": "H32",
+    "scope": "nbfc",
+    "labels": [],
+    "pages": [
+      "Our debt collection team handles account disputes."
+    ]
+  },
+  {
+    "id": "H33",
+    "scope": "nbfc",
+    "labels": [],
+    "pages": [
+      "The branch is held responsible for cash collection."
+    ]
+  },
+  {
+    "id": "H34",
+    "scope": "nbfc",
+    "labels": [],
+    "pages": [
+      "Information about our collection agents is on the website."
+    ]
+  },
+  {
+    "id": "H35",
+    "scope": "nbfc",
+    "labels": [],
+    "pages": [
+      "The office will be closed for three days."
+    ]
+  },
+  {
+    "id": "H36",
+    "scope": "nbfc",
+    "labels": [],
+    "pages": [
+      "The annual interest rate is fixed for two years."
+    ]
+  },
+  {
+    "id": "H37",
+    "scope": "nbfc",
+    "labels": [],
+    "pages": [
+      "Pass the entrance test to qualify for a vendor discount."
+    ]
+  },
+  {
+    "id": "H38",
+    "scope": "nbfc",
+    "labels": [],
+    "pages": [
+      "The notes are held in English for ease of reading."
+    ]
+  },
+  {
+    "id": "H39",
+    "scope": "nbfc",
+    "labels": [],
+    "pages": [
+      "The board meeting will be held in London."
+    ]
+  },
+  {
+    "id": "H40",
+    "scope": "nbfc",
+    "labels": [],
+    "pages": [
+      "Upon expiry the debit card stops working."
+    ]
+  },
+  {
+    "id": "H41",
+    "scope": "notice",
+    "labels": [
+      "D01"
+    ],
+    "pages": [
+      "Applicants supply their address and salary."
+    ]
+  },
+  {
+    "id": "H42",
+    "scope": "notice",
+    "labels": [
+      "D01"
+    ],
+    "pages": [
+      "The borrower supplies a phone number and date of birth."
+    ]
+  },
+  {
+    "id": "H43",
+    "scope": "notice",
+    "labels": [
+      "D01"
+    ],
+    "pages": [
+      "You must supply your full name and email."
+    ]
+  },
+  {
+    "id": "H44",
+    "scope": "notice",
+    "labels": [
+      "D01"
+    ],
+    "pages": [
+      "The PAN is supplied by the applicant."
+    ]
+  },
+  {
+    "id": "H45",
+    "scope": "notice",
+    "labels": [
+      "D01",
+      "D02"
+    ],
+    "pages": [
+      "We collect your income. We use this information to assess credit eligibility."
+    ]
+  },
+  {
+    "id": "H46",
+    "scope": "notice",
+    "labels": [
+      "D01",
+      "D03"
+    ],
+    "pages": [
+      "You supply a home address. Revoke consent at https://example.org/revoke."
+    ]
+  },
+  {
+    "id": "H47",
+    "scope": "notice",
+    "labels": [
+      "D01",
+      "D04"
+    ],
+    "pages": [
+      "We gather your occupation and date of birth. Use the rights request page at https://example.org/rights."
+    ]
+  },
+  {
+    "id": "H48",
+    "scope": "notice",
+    "labels": [
+      "D01",
+      "D05"
+    ],
+    "pages": [
+      "We capture your biometric identifiers. Complaints to the Board can be filed through the app."
+    ]
+  },
+  {
+    "id": "H49",
+    "scope": "notice",
+    "labels": [
+      "D02"
+    ],
+    "pages": [
+      "We verify your identity to open the account."
+    ]
+  },
+  {
+    "id": "H50",
+    "scope": "notice",
+    "labels": [
+      "D02",
+      "D03"
+    ],
+    "pages": [
+      "We use these details to determine loan eligibility. You may withdraw consent online."
+    ]
+  },
+  {
+    "id": "H51",
+    "scope": "notice",
+    "labels": [
+      "D03"
+    ],
+    "pages": [
+      "You cannot revoke permission through this portal."
+    ]
+  },
+  {
+    "id": "H52",
+    "scope": "notice",
+    "labels": [
+      "D03",
+      "D04"
+    ],
+    "pages": [
+      "Cancel consent from your preferences. You can exercise your rights from the same page."
+    ]
+  },
+  {
+    "id": "H53",
+    "scope": "notice",
+    "labels": [
+      "D04"
+    ],
+    "pages": [
+      "Submit a rectification request at https://example.org/update."
+    ]
+  },
+  {
+    "id": "H54",
+    "scope": "notice",
+    "labels": [
+      "D04",
+      "D05"
+    ],
+    "pages": [
+      "To correct a record, contact us. To escalate a complaint to the Board, use https://example.org/board."
+    ]
+  },
+  {
+    "id": "H55",
+    "scope": "notice",
+    "labels": [
+      "D05"
+    ],
+    "pages": [
+      "Appeal to the regulator if the support team cannot resolve your grievance."
+    ]
+  },
+  {
+    "id": "H56",
+    "scope": "notice",
+    "labels": [
+      "D05"
+    ],
+    "pages": [
+      "To file a complaint with the Data Protection Board, select Help."
+    ]
+  },
+  {
+    "id": "H57",
+    "scope": "notice",
+    "labels": [
+      "D01"
+    ],
+    "pages": [
+      "Fields required at signup are name, email and date of birth."
+    ]
+  },
+  {
+    "id": "H58",
+    "scope": "notice",
+    "labels": [
+      "D01",
+      "D02"
+    ],
+    "pages": [
+      "We obtain your transaction history. These details enable us to calculate your credit limit."
+    ]
+  },
+  {
+    "id": "H59",
+    "scope": "notice",
+    "labels": [],
+    "pages": [
+      "The company supplies stationery to the bank."
+    ]
+  },
+  {
+    "id": "H60",
+    "scope": "notice",
+    "labels": [],
+    "pages": [
+      "For technical help contact our email helpdesk."
+    ]
+  },
+  {
+    "id": "H61",
+    "scope": "notice",
+    "labels": [],
+    "pages": [
+      "Board meetings take place in April."
+    ]
+  },
+  {
+    "id": "H62",
+    "scope": "notice",
+    "labels": [],
+    "pages": [
+      "The cash withdrawal fee is shown on the screen."
+    ]
+  },
+  {
+    "id": "H63",
+    "scope": "notice",
+    "labels": [],
+    "pages": [
+      "This link opens our annual report."
+    ]
+  },
+  {
+    "id": "H64",
+    "scope": "notice",
+    "labels": [],
+    "pages": [
+      "The price displayed includes all taxes."
+    ]
+  }
+]

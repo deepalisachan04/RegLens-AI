@@ -13,12 +13,23 @@ from starlette.concurrency import run_in_threadpool
 from review import review
 from os import getenv
 
+def read_scan(data, number):
+    # Rasterise one page in memory. Never pass filenames or document text to a shell.
+    image = subprocess.run(['pdftoppm','-f',str(number),'-l',str(number),
+        '-singlefile','-scale-to','2200','-gray','-'],input=data,
+        capture_output=True,check=True,timeout=12).stdout
+    raw = subprocess.run(['tesseract','stdin','stdout','-l','eng','--psm','6'],
+        input=image,capture_output=True,check=True,timeout=20).stdout
+    return raw.decode('utf8').strip()
+
+
+extract_lock = asyncio.Lock()
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=['127.0.0.1','localhost'])
 
 @app.get('/')
 def home():
-    return FileResponse(Path(__file__).with_name('RegLens-v0.5.html'))
+    return FileResponse(Path(__file__).with_name('RegLens-v0.7.html'))
 
 @app.post('/extract')
 async def extract(request: Request):
@@ -29,6 +40,13 @@ async def extract(request: Request):
         data.extend(chunk)
         if len(data)>3000000:
             raise HTTPException(413, 'PDF exceeds 3 MB.')
+    if extract_lock.locked():
+        raise HTTPException(409, 'Finish the current import first.')
+    async with extract_lock:
+        return await run_in_threadpool(parse_pdf,bytes(data))
+
+
+def parse_pdf(data):
     try:
         if not data.startswith(b'%PDF-'):
             raise ValueError()
@@ -36,11 +54,22 @@ async def extract(request: Request):
         if reader.is_encrypted or not 1 <= len(reader.pages) <= 30:
             raise ValueError()
         pages = [p.extract_text() or '' for p in reader.pages]
+        scans = [n for n,t in enumerate(pages,1) if not t.strip()]
+        if len(scans)>8:
+            raise HTTPException(422,'Split this document into groups of at most eight scanned pages.')
+        for n in scans:
+            pages[n-1] = read_scan(data,n)
         if any(not s.strip() for s in pages) or sum(map(len,pages))>100000:
             raise ValueError()
-        return {'pages': pages}
+        return {'pages': pages, 'ocrPages': scans}
+    except HTTPException:
+        raise
+    except FileNotFoundError:
+        raise HTTPException(503,'Scan support requires Poppler and Tesseract with English data on PATH.') from None
+    except subprocess.SubprocessError:
+        raise HTTPException(422,'Could not process scan. Try a clearer, shorter file.') from None
     except Exception:
-        raise HTTPException(422, 'Use an unlocked, text-based PDF with 1–30 readable pages and ≤100,000 characters, or paste the text.') from None
+        raise HTTPException(422, 'Use an readable, unlocked PDF with 1–30 readable pages and ≤100,000 characters, or paste the text.') from None
 
 
 async def payload(request):
@@ -81,7 +110,8 @@ review_lock=asyncio.Lock()
 @app.post('/v1/review')
 async def second_pass(request: Request):
     model=getenv('REGLENS_LOCAL_MODEL','').strip()
-    if not model or 'cloud' in model.lower():
+    path=getenv('REGLENS_GGUF','').strip()
+    if not path and (not model or 'cloud' in model.lower()):
         raise HTTPException(503,'Start the server with REGLENS_LOCAL_MODEL set to an installed offline Ollama model.')
     if review_lock.locked():
         raise HTTPException(409,'A local review is already running.')
@@ -89,7 +119,15 @@ async def second_pass(request: Request):
     async with review_lock:
         report=await run_in_threadpool(screen,data)
         try:
+            if path:
+                from local_model import generate, load
+                await run_in_threadpool(load,path)
+                answer=await run_in_threadpool(review,report,path,generate)
+                answer['model']=Path(path).name
+                return answer
             return await run_in_threadpool(review,report,model)
+        except (ImportError,ValueError,RuntimeError):
+            raise HTTPException(503,'Check the GGUF file and llama-cpp-python installation.') from None
         except OSError:
             raise HTTPException(503,'Check the local Ollama service and model.') from None
 

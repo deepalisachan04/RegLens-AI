@@ -43,18 +43,42 @@ button:focus-visible,select:focus-visible,#doc:focus-visible,summary:focus-visib
 .reviewRecord{margin-top:10px}
 @media print{.disposition{display:none}}
 @media(forced-colors:active){#doc,#scope,.disposition,#doc::placeholder,#results blockquote,.advice{-webkit-text-fill-color:currentColor}}
+body{background:#f2f5f6;color:#152e39}
+header{background:#102e37;padding:14px max(4.5%,calc((100% - 1320px)/2))}
+header strong{letter-spacing:-.6px}header>i{font:12px system-ui;color:#c7efe2}
+main{margin:22px auto}h1{font:600 clamp(26px,3vw,38px)/1.2 system-ui;letter-spacing:-1.4px}
+article{grid-template-columns:minmax(0, .92fr) minmax(0,1.25fr);margin-top:16px}
+section{box-shadow:0 4px 18px #102e3706;border-color:#dce4e6}
+#baseline{margin:14px 0 0;border-top:1px solid #dae6e4;padding-top:12px}
+#baseline button{font-size:12px}#baseName{display:block;overflow-wrap:anywhere;margin:6px 0}
+#diff{margin:12px 0;background:#ecf4f6;border-radius:10px;padding:12px;overflow-wrap:anywhere}
+#diff:empty{display:none}#diff details{padding:9px 0}#diff p{font-size:13px;margin:6px 0}
+#diff summary{font-size:14px}#stats button{padding:12px;font-size:13px}#stats b{font-size:26px}
+#stats{gap:9px;margin:15px 0}#results summary{padding:0 5px}
+#results details[open]{border-radius:8px;background:#f3f8f7}
+#progress{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+meter{width:115px;height:14px;accent-color:#106748}
+#doc{min-height:275px;font-size:15px;line-height:1.58}#scope{font-size:14px}
+#run{background:#096451}#name{display:block}nav{gap:6px}
+#ocrInfo{display:block;margin:5px 0}#diff .before{border-color:#bd845e;background:#fff6ed}
+#diff .after{background:#f7fffb}summary:hover{color:#126856}
+@media(max-width:900px){article{grid-template-columns:1fr}#doc{min-height:200px}#stats{gap:4px}#stats button{padding:6px 3px;font-size:11px}#stats b{font-size:21px}header{gap:4px}}
+@media print{article{display:block}section{box-shadow:none}meter{display:none}}
 </style>
-<header><strong><i>◉</i> RegLens AI</strong><i>● &nbsp; Private session &nbsp; / &nbsp; v0.5</i></header>
-<main><small>INDIA &nbsp; / &nbsp; DIGITAL LENDING</small><h1>Privacy policy review</h1>
-<p>Select an RBI screening or a DPDP notice readiness review. Screening aid only. Review the source before acting.</p>
+<header><strong><i>◈</i> RegLens AI</strong><i>● &nbsp; In-memory review &nbsp; / &nbsp; v0.7</i></header>
+<main><small>INDIA &nbsp; / &nbsp; DIGITAL LENDING &nbsp; / &nbsp; POLICY ANALYSIS</small><h1>Privacy policy review</h1>
+<p>Screen a policy, inspect the source passages and compare revisions. Findings require human review.</p>
 <article><section><div class=row><h2>Source document</h2><button id=sample>Load example</button></div>
 <nav><label for=scope>Review type</label><select id=scope><option value=nbfc>RBI · Digital lending by an NBFC (12)</option><option value=notice>DPDP · Notice readiness (5)</option><option value=other>Neither / unsure</option></select>
 <label class=file for=file id=upload>Import TXT</label><input hidden id=file type=file accept=".txt"><button id=clear>Clear</button></nav>
 <label id=name for=doc>Fictional example</label>
 <textarea id=doc maxlength=100000 spellcheck=false placeholder="Paste English policy text here. Use one clause per line."></textarea>
-<button id=run>Screen document →</button><button id=review hidden disabled>Run local AI review and verification</button><div id=status role=alert></div></section>
+<button id=run>Screen document →</button><button id=review hidden disabled>Run local AI review and verification</button><small id=ocrInfo></small><div id=status role=alert></div>
+<div id=baseline><div class=row><h2>Compare versions</h2><button id=pin disabled>Set as baseline</button></div>
+<small id=baseName>Save the current screening here, then edit or import another version.</small>
+<button id=drop hidden>Remove baseline</button></div></section>
 <section><div class=row><h2 id=heading>Findings</h2><div><button id=save>Export JSON</button> <button id=print>Print / PDF</button></div></div>
-<small id=printname></small><div id=stats></div><p id=note></p><div id=progress aria-live=polite></div><div id=results></div></section></article>
+<small id=printname></small><div id=stats></div><p id=note></p><div id=progress aria-live=polite></div><div id=diff aria-live=polite></div><div id=results></div></section></article>
 <footer><a id=source target=_blank rel=noopener>RBI · NBFC Credit Facilities Directions · Chapter III ↗</a> &nbsp; July 2026 edition · Paragraphs 13–14 · English · On-device review appears only with an available browser model. Use redacted text. Exports include quotes.<br><a id=law target=_blank rel=noopener>DPDP Rules · Rule 3 ↗</a> · Readiness only as of 1 January 2027. Scheduled 18 months after Gazette publication.</footer></main>
 <script>
 const embeddedVectors=/*VECTORS*/
@@ -91,18 +115,59 @@ if(hosted){
 }
 if(pdf){$('review').hidden=false;$('upload').textContent='Import TXT or PDF';$('file').accept='.txt,.pdf'}
 $('source').href=source;$('law').href=dpdp
+if(pdf)$('ocrInfo').textContent='English scans supported with Tesseract and Poppler. Check recognised text before use.'
+if(hosted)$('ocrInfo').textContent='Text PDFs only here. For scanned pages, use the local OCR server.'
+let baseline=null,ocrPages=[]
+function compareRows(before,after){
+ const changes=[]
+ for(const row of after){
+  const old=before.find(o=>o.id===row.id)
+  if(!old)continue
+  const quotes=r=>r.evidence.map(h=>h.quote)
+  const a=quotes(old),b=quotes(row)
+  const removed=a.filter(q=>!b.includes(q)),added=b.filter(q=>!a.includes(q))
+  if(old.status!==row.status||old.conflict!==row.conflict||removed.length||added.length)
+   changes.push({id:row.id,title:row.title,previous:old.status,current:row.status,previousConflict:old.conflict,currentConflict:row.conflict,removed,added})
+ }
+ return changes
+}
+function compare(){
+ const panel=$('diff')
+ panel.replaceChildren()
+ $('pin').disabled=!report||report.scope==='other'
+ $('drop').hidden=!baseline
+ $('baseName').textContent=baseline?'Baseline · '+baseline.document+' · '+(baseline.scope==='nbfc'?'RBI':'DPDP')+' · Clear text keeps this baseline.':'Save the current screening here, then edit or import another version.'
+ if(report)delete report.comparison
+ if(!baseline||!report)return
+ if(baseline.scope!==report.scope){el('p',panel,'Select the same review type as the baseline to compare.');return}
+ const changes=compareRows(baseline.rows,report.rows)
+ report.comparison={baseline:baseline.document,changes,scope:report.scope,limit:'Top five excerpts per topic. No full text comparison.'}
+ el('strong',panel,changes.length+' of '+report.rows.length+' topics changed')
+ el('p',panel,'Compared with '+baseline.document+' · Status, conflicts and up to five excerpts per topic. Exports include previous quotes.')
+ for(const c of changes){
+  const d=el('details',panel,'')
+  el('summary',d,c.title+' · '+c.previous+' → '+c.current)
+  if(c.previousConflict!==c.currentConflict)el('p',d,c.currentConflict?'New possible conflict':'Previous conflict flag cleared')
+  for(const q of c.removed)el('blockquote',d,'Before · '+q,'before')
+  for(const q of c.added)el('blockquote',d,'After · '+q,'after')
+ }
+}
+$('pin').onclick=()=>{if(report&&report.scope!=='other'){baseline=JSON.parse(JSON.stringify({rows:report.rows,document:report.document,scope:report.scope}));compare()}}
+$('drop').onclick=()=>{baseline=null;compare()}
 let report,filter='',generation=0
 function el(tag,parent,text,cls=''){let node=document.createElement(tag);node.textContent=text;node.className=cls;parent.append(node);return node}
 function reset(){
-generation++;report=null;$('progress').textContent='';$('review').disabled=true;$('printname').textContent='';filter='';$('stats').replaceChildren();$('results').replaceChildren();$('status').textContent='';$('save').disabled=$('print').disabled=true;$('note').textContent='Screen the document to see findings.';$('heading').textContent='Findings'
+generation++;report=null;compare();$('progress').textContent='';$('review').disabled=true;$('printname').textContent='';filter='';$('stats').replaceChildren();$('results').replaceChildren();$('status').textContent='';$('save').disabled=$('print').disabled=true;$('note').textContent='Screen the document to see findings.';$('heading').textContent='Findings'
 }
 function updateProgress(){
  const finished=report.rows.filter(r=>r.humanDecision&&r.humanDecision!=='Pending').length
  $('progress').textContent=finished+' of '+report.rows.length+' reviewed · Export JSON to keep decisions'
+ const m=el('meter',$('progress'),'');m.min=0;m.max=report.rows.length;m.value=finished;m.title='Topics reviewed'
 }
 function render(){
+compare()
 $('stats').replaceChildren();$('results').replaceChildren()
-$('printname').textContent=report.document+' · v0.5';if(report.scope==='other'){$('note').textContent='Out of scope. Choose the applicable document review.';return}
+$('printname').textContent=report.document+' · v0.7';if(report.scope==='other'){$('note').textContent='Out of scope. Choose the applicable document review.';return}
 $('note').textContent=(report.scope==='notice'?readiness+'. ':'RBI · NBFC digital lending. ')+ 'Select a count to filter. Matches indicate wording only. Review ambiguous passages and check other documents for missing topics.'
 for(const s of ['Match','Partial','Review','Not found']){
 let btn=el('button',$('stats'),'',filter===s?'active':'');el('b',btn,report.rows.filter(r=>r.status===s).length);btn.append(s);btn.onclick=()=>{filter=filter===s?'':s;render()}
@@ -160,7 +225,7 @@ selector.onchange=()=>{
 }
 function run(){reset();try{
 let pages=$('doc').value.split('\f'),scope=$('scope').value
-report={version:scope==="notice"?readiness+" / v0.5":version,source:scope==="notice"?dpdp:source,scope,document:$('name').textContent,warning:'Screening only. Pattern matches and classifier predictions are not legal advice or compliance verdicts. Quotes may contain sensitive data.',rows:audit(pages,scope)}
+report={ocrPages:[...ocrPages],version:scope==="notice"?readiness+" / v0.7":version,source:scope==="notice"?dpdp:source,scope,document:$('name').textContent,warning:'Screening only. Pattern matches and classifier predictions are not legal advice or compliance verdicts. Quotes may contain sensitive data.',rows:audit(pages,scope)}
 $('review').disabled=$('save').disabled=$('print').disabled=scope==='other';render()
 }catch(e){$('status').textContent=e.message}}
 $('run').onclick=()=>{if(!report)run();else{filter='';render();$('status').textContent='Screening is current. Edit the text to run a new check.'}}
@@ -188,25 +253,26 @@ $('review').onclick=async()=>{
  }catch(error){if(generation===current)$('status').textContent=error.message}
  finally{if(generation===current)$('review').disabled=false}
 }
-$('doc').oninput=()=>{reset();$('name').textContent='Edited text'}
+$('doc').oninput=()=>{ocrPages=[];reset();$('name').textContent='Edited text'}
 $('scope').onchange=()=>{reset();if($('name').textContent==='Fictional example'&&$('scope').value!=='other')$('sample').click()}
-$('sample').onclick=()=>{if($('scope').value==='other')$('scope').value='nbfc';$('doc').value=$('scope').value==='notice'?preview:example;$('name').textContent='Fictional example';run()}
-$('clear').onclick=()=>{reset();$('doc').value='';$('name').textContent='Policy text';$('doc').focus()}
+$('sample').onclick=()=>{ocrPages=[];if($('scope').value==='other')$('scope').value='nbfc';$('doc').value=$('scope').value==='notice'?preview:example;$('name').textContent='Fictional example';run()}
+$('clear').onclick=()=>{ocrPages=[];reset();$('doc').value='';$('name').textContent='Policy text';$('doc').focus()}
 $('file').onchange=async e=>{
 const f=e.target.files[0];if(!f)return;e.target.value='';$('clear').click();let current=generation
 try{
 if(f.size>3000000)throw Error('Maximum file size is 3 MB.')
-let content
+let content,scans=[]
 if(hosted&&/\.pdf$/i.test(f.name)){
  $('status').textContent='Reading PDF in your browser…'
  content=await extractLocal(f)
 }else if(pdf&&/\.pdf$/i.test(f.name)){
+$('status').textContent='Reading PDF and checking for scanned pages…'
 let res=await fetch('/extract',{method:'POST',headers:{'Content-Type':'application/pdf'},body:f})
-let data=await res.json();if(!res.ok)throw Error(data.detail);content=data.pages.join('\f')
+let data=await res.json();if(!res.ok)throw Error(data.detail);scans=data.ocrPages||[];content=data.pages.join('\f')
 }else if(/\.txt$/i.test(f.name))content=await f.text()
 else throw Error('Use a TXT file or run the local Python app for PDF support.')
 if(content.length>100000)throw Error('Limit exceeded. Use up to 100,000 characters.')
-if(current===generation){$('doc').value=content;$('name').textContent=f.name;run()}
+if(current===generation){ocrPages=scans;$('doc').value=content;$('name').textContent=f.name;run();if(scans.length&&report)$('status').textContent='OCR on pages '+scans.join(', ')+'. Verify text against the scan.'}
 }catch(err){if(current===generation)$('status').textContent=err.message}}
 $('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.download='reglens-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('print').onclick=()=>{filter='';render();document.querySelectorAll('details').forEach(d=>d.open=true);window.print()}

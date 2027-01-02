@@ -1,5 +1,5 @@
 const source='https://rbi.org.in/notifications/reserve-bank-india-non-banking-financial-companies-credit-facilities-directions-2025-updated-july-15-2026-12957'
-const version='NBFC • Chapter III • July 2026 / v0.5'
+const version='NBFC • Chapter III • July 2026 / v0.7'
 const rules=[
 ['C01','13(1)','Consent before collection',/collect/i,/explicit consent/i,/before|prior/i,'Check the consent screen, necessity and audit trail.'],
 ['C02','13(1)','Phone resource access',/contact list|address book|call logs?|telephony|media files/i,/access|read|collect/i,null,'Inspect actual permissions, including media and call history. Review denials in context.'],
@@ -94,21 +94,28 @@ function signals(q){
  const purpose=/purpose|assess|verify|verif[yi]|eligib|provide|enable|deliver|evaluate|offer|determine|calculat|process|open|underwrit|repayment/i.test(q)
  const choices=/select|choose|opt out|individual|each |specific|certain|particular|separat|optional|categorie|fields|decline|deny|refuse/i.test(q)
  const rights=/exercise.*rights|correct|rectif|rights request|access.*personal data|data principal rights|inspect your/i.test(q)
- const third=/third.part|external|partner|vendor|bureaus?|bureaux|outside (?:companies|providers)|other (?:companies|organisations|organizations)|affiliates?|lenders?|processors?/i.test(q)
+ // A debt collection partner is a recipient, not an act of data collection.
+ const acquisition=q.replace(/\b(?:debt\s+)?collection\s+(?:partners?|agents?|agencies|agency|teams?|vendors?)\b/gi,'')
+ const handoff=/\bpass(?:es|ed|ing)?\b.{0,65}\b(?:to|on to)\b/i.test(q)&&data
+ // A location can follow "held in" without a separate hosting keyword.
+ const located=data&&storage&&!/\b(?:PDF|Excel|Word|January|February|March|April|May|June|July|August|September|October|November|December|English|Hindi|Spanish|French)\b/i.test(q)&&/\b(?:held|stored|hosted|kept|retained|located|resides?)\s+(?:only\s+)?(?:in|within|outside|across)\s+(?:the\s+)?[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\b/.test(q)
+ const recipient=/\b(?:collection|recovery)\s+(?:agents?|agenc(?:y|ies))\b/i.test(q)&&data&&!/\b(?:internal|in.house|our own)\b/i.test(q)
+ const fieldList=/\b(?:fields?|details|information|data)\b.{0,36}\b(?:signup|sign.up|registration|onboarding|required|mandatory)\b|\b(?:registration|signup|mandatory|required|onboarding)\b.{0,30}\b(?:fields?|details|information|data)\b/i.test(q)
+ const third=recipient||/third.part|external|partner|vendor|bureaus?|bureaux|outside (?:companies|providers)|other (?:companies|organisations|organizations)|affiliates?|lenders?|processors?/i.test(q)
  return {
- C01:/collect|gather|obtain|captur|acquir|requesting|recording/i.test(q)&&(data||permission)&&!/overdue|instalments?|repayment/i.test(q),
+ C01:/collect|gather|obtain|captur|acquir|requesting|recording/i.test(acquisition)&&(data||permission)&&!/overdue|instalments?|repayment/i.test(q),
  C02:/contact list|address book|call (?:logs?|history|records?)|telephony|media files|dial[le]|saved contacts|phone.s contacts|device files|handset photos|photo gallery|phonebook/i.test(q)&&!/add our|save our/i.test(q),
  C03:choices&&/consent|information|collection|data\b|categor|field|details|permission/i.test(q)&&!/deny access|decline.*loan application/i.test(q),
  C04:withdraw,
  C05:/delet|eras|forget|wip|remov|purge/i.test(q)&&(data||/account/i.test(q))&&/request|ask|tell us|you (?:can|may)|write|contact|right to|would like to|at your|on demand|want|wish/i.test(q),
- C06:/shar|disclos|transfer|send|receive|pass on|provid.* to |transmit|release/i.test(q)&&(third||data&&permission)&&!/referral code|interest rate/i.test(q),
+ C06:(handoff||/shar|disclos|transfer|send|receive|pass on|provid.* to |transmit|release/i.test(q))&&(third||data&&permission)&&!/referral code|interest rate/i.test(q),
  S01:storage&&categories,
- S02:duration&&(storage||data||/retention|years? after (?:cessation|termination|closure|maturity)|tenure of (?:the )?relationship/i.test(q))&&!/interest rate|loan term|loan tenure/i.test(q),
+ S02:duration&&(!/expiry/i.test(q)||storage||/\b(?:days?|weeks?|months?|years?|until|retention)\b/i.test(q))&&(storage||data||/retention|years? after (?:cessation|termination|closure|maturity)|tenure of (?:the )?relationship/i.test(q))&&!/interest rate|loan term|loan tenure/i.test(q),
  S03:/\buse[ds]?\b|usag|processing|employ|utili[sz]|exploit|purpose/i.test(q)&&(data||/solely|limited to|restricted to|exclusively/i.test(q))&&/only|solely|restrict|limited|exclusiv|never|not |marketing|purposes?|prohibit/i.test(q),
  S04:/destr|delet|eras|purge|wipe|shred|saniti[sz]|overwrit|anonymi[sz]|dispos/i.test(q)&&/secure|method|process|destr|wipe|shred|protocol|permanent|irreversib|overwrit|expir|anonym|saniti[sz]|backup|automati|dispos/i.test(q)&&!/request|ask us|your browser/i.test(q),
  S05:incident,
- S06:(storage||/servers?|data cent(?:re|er)s?|hosting/i.test(q))&&/host|server|india|domestic|foreign|overseas|abroad|jurisdiction|territor|facilities|cent(?:re|er)s?\b|mumbai|chennai|bengaluru|delhi|hyderabad|singapore|residency/i.test(q),
- D01:/collect|process|gather|personal (?:data|information)|obtain|request|capture|provide|include/i.test(q)&&categories,
+ S06:located||(storage||/servers?|data cent(?:re|er)s?|hosting/i.test(q))&&/host|server|india|domestic|foreign|overseas|abroad|jurisdiction|united kingdom|united states|germany|australia|canada|ireland|territor|facilities|cent(?:re|er)s?\b|mumbai|chennai|bengaluru|delhi|hyderabad|singapore|residency/i.test(q),
+ D01:(fieldList||/(?:you|applicants?|customers?|borrowers?|users?|we|they)\s+(?:(?:must|may|can)\s+)?suppl(?:y|ies|ied)\b|supplied by|collect|process|gather|personal (?:data|information)|obtain|request|capture|provide|include/i.test(q))&&categories,
  D02:purpose&&/loan|account|credit|repayment|service|application|transaction|lending|payment|identity/i.test(q)&&/data|information|details|income|process|eligib|verify|salary|identity|purpose/i.test(q),
  D03:withdraw,D04:rights,D05:/board|regulator/i.test(q)&&/complain|grievance|escalat|appeal|report/i.test(q)
  }
@@ -125,7 +132,9 @@ function audit(pages,scope='nbfc'){
    const {quote:q,page,paragraph,offset}=l
    const direct=l.cues[id],score=l.scores[id]
    const {lexical,latent,rank:weight}=rank(l,id)
-   const inferred=!direct&&score>.43&&latent>.64&&l.tf.size>=2&&
+   // A disposal trigger alone says nothing about how long the record was kept.
+   const disposalOnly=id==='S02'&&l.cues.S04&&!/\b(?:retention|retain\w*|days?|months?|weeks?|years?|until|duration|indefinitely)\b/i.test(q)
+   const inferred=!disposalOnly&&!direct&&score>.43&&latent>.64&&l.tf.size>=2&&
      !/cash|helpline|passcode|password|loan term|interest rate|referral|decline.*application|debit card|add our|save our|office hours/i.test(q)
    if(!direct&&!inferred)continue
    const uncertain=risky.test(q)||id==='C02'||q.length>750||inferred||!topic.test(q)
