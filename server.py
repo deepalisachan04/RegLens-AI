@@ -29,7 +29,7 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=['127.0.0.1','localhost'
 
 @app.get('/')
 def home():
-    return FileResponse(Path(__file__).with_name('RegLens-v0.7.html'))
+    return FileResponse(Path(__file__).with_name('RegLens-v0.8.html'))
 
 @app.post('/extract')
 async def extract(request: Request):

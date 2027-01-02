@@ -7,7 +7,7 @@ with sync_playwright() as p:
     page=b.new_page()
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
-    page.goto(Path('RegLens-v0.7.html').resolve().as_uri())
+    page.goto(Path('RegLens-v0.8.html').resolve().as_uri())
     assert page.locator('details').count()==12,errors
     print(page.locator('#stats').inner_text())
     page.locator('details').first.locator('summary').click()

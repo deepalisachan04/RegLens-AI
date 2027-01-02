@@ -88,3 +88,11 @@ for(const [text,id,want] of [
  assert.equal(!!audit([text],id[0]==='D'?'notice':'nbfc').find(r=>r.id===id).evidence.length,want,text)
 }
 console.log('v0.7 retrieval checks passed')
+
+for (const [phrase,hit] of [
+ ['Our site may contain services provided by or links to the websites of partner firms.',false],
+ ['We provide links to partner websites.',false],
+ ['We provide account details to collection partners.',true],
+ ['Personal information is provided to a verification vendor.',true],
+ ['We provide links to partners and share information with vendors.',true]
+]) assert.equal(!!audit([phrase])[5].evidence.length,hit,phrase)

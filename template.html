@@ -64,13 +64,18 @@ meter{width:115px;height:14px;accent-color:#106748}
 #diff .after{background:#f7fffb}summary:hover{color:#126856}
 @media(max-width:900px){article{grid-template-columns:1fr}#doc{min-height:200px}#stats{gap:4px}#stats button{padding:6px 3px;font-size:11px}#stats b{font-size:21px}header{gap:4px}}
 @media print{article{display:block}section{box-shadow:none}meter{display:none}}
+#ocrOptions{padding:10px 12px;margin:0 0 12px;background:#edf5f3;border-radius:8px}
+#ocrOptions small{display:block;font-weight:400;margin-top:3px;color:#334e54}
+#ocrOptions .row{margin-bottom:9px}#ocrOptions label{cursor:pointer;display:flex;gap:6px;align-items:center}
 </style>
-<header><strong><i>◈</i> RegLens AI</strong><i>● &nbsp; In-memory review &nbsp; / &nbsp; v0.7</i></header>
+<header><strong><i>◈</i> RegLens AI</strong><i>● &nbsp; In-memory review &nbsp; / &nbsp; v0.8</i></header>
 <main><small>INDIA &nbsp; / &nbsp; DIGITAL LENDING &nbsp; / &nbsp; POLICY ANALYSIS</small><h1>Privacy policy review</h1>
 <p>Screen a policy, inspect the source passages and compare revisions. Findings require human review.</p>
 <article><section><div class=row><h2>Source document</h2><button id=sample>Load example</button></div>
 <nav><label for=scope>Review type</label><select id=scope><option value=nbfc>RBI · Digital lending by an NBFC (12)</option><option value=notice>DPDP · Notice readiness (5)</option><option value=other>Neither / unsure</option></select>
 <label class=file for=file id=upload>Import TXT</label><input hidden id=file type=file accept=".txt"><button id=clear>Clear</button></nav>
+<div id=ocrOptions hidden><div class=row><button id=tryScan>Try a scanned PDF</button><small>2 sample pages · English</small></div><label><input id=forceScan type=checkbox> Force English OCR on every PDF page</label>
+<small>Use for scans with page numbers or broken text layers. Up to eight scanned pages.</small></div>
 <label id=name for=doc>Fictional example</label>
 <textarea id=doc maxlength=100000 spellcheck=false placeholder="Paste English policy text here. Use one clause per line."></textarea>
 <button id=run>Screen document →</button><button id=review hidden disabled>Run local AI review and verification</button><small id=ocrInfo></small><div id=status role=alert></div>
@@ -116,7 +121,7 @@ if(hosted){
 if(pdf){$('review').hidden=false;$('upload').textContent='Import TXT or PDF';$('file').accept='.txt,.pdf'}
 $('source').href=source;$('law').href=dpdp
 if(pdf)$('ocrInfo').textContent='English scans supported with Tesseract and Poppler. Check recognised text before use.'
-if(hosted)$('ocrInfo').textContent='Text PDFs only here. For scanned pages, use the local OCR server.'
+if(hosted){$('ocrOptions').hidden=false;$('ocrInfo').textContent='Image-only pages use English OCR automatically. Check names, numbers and negations against the scan.'}
 let baseline=null,ocrPages=[]
 function compareRows(before,after){
  const changes=[]
@@ -167,7 +172,7 @@ function updateProgress(){
 function render(){
 compare()
 $('stats').replaceChildren();$('results').replaceChildren()
-$('printname').textContent=report.document+' · v0.7';if(report.scope==='other'){$('note').textContent='Out of scope. Choose the applicable document review.';return}
+$('printname').textContent=report.document+' · v0.8';if(report.scope==='other'){$('note').textContent='Out of scope. Choose the applicable document review.';return}
 $('note').textContent=(report.scope==='notice'?readiness+'. ':'RBI · NBFC digital lending. ')+ 'Select a count to filter. Matches indicate wording only. Review ambiguous passages and check other documents for missing topics.'
 for(const s of ['Match','Partial','Review','Not found']){
 let btn=el('button',$('stats'),'',filter===s?'active':'');el('b',btn,report.rows.filter(r=>r.status===s).length);btn.append(s);btn.onclick=()=>{filter=filter===s?'':s;render()}
@@ -225,7 +230,7 @@ selector.onchange=()=>{
 }
 function run(){reset();try{
 let pages=$('doc').value.split('\f'),scope=$('scope').value
-report={ocrPages:[...ocrPages],version:scope==="notice"?readiness+" / v0.7":version,source:scope==="notice"?dpdp:source,scope,document:$('name').textContent,warning:'Screening only. Pattern matches and classifier predictions are not legal advice or compliance verdicts. Quotes may contain sensitive data.',rows:audit(pages,scope)}
+report={ocrPages:[...ocrPages],version:scope==="notice"?readiness+" / v0.8":version,source:scope==="notice"?dpdp:source,scope,document:$('name').textContent,warning:'Screening only. Pattern matches and classifier predictions are not legal advice or compliance verdicts. Quotes may contain sensitive data.',rows:audit(pages,scope)}
 $('review').disabled=$('save').disabled=$('print').disabled=scope==='other';render()
 }catch(e){$('status').textContent=e.message}}
 $('run').onclick=()=>{if(!report)run();else{filter='';render();$('status').textContent='Screening is current. Edit the text to run a new check.'}}
@@ -257,14 +262,34 @@ $('doc').oninput=()=>{ocrPages=[];reset();$('name').textContent='Edited text'}
 $('scope').onchange=()=>{reset();if($('name').textContent==='Fictional example'&&$('scope').value!=='other')$('sample').click()}
 $('sample').onclick=()=>{ocrPages=[];if($('scope').value==='other')$('scope').value='nbfc';$('doc').value=$('scope').value==='notice'?preview:example;$('name').textContent='Fictional example';run()}
 $('clear').onclick=()=>{ocrPages=[];reset();$('doc').value='';$('name').textContent='Policy text';$('doc').focus()}
-$('file').onchange=async e=>{
-const f=e.target.files[0];if(!f)return;e.target.value='';$('clear').click();let current=generation
+$('file').onchange=e=>{
+ const f=e.target.files[0]
+ if(!f)return
+ e.target.value=''
+ importDocument(f)
+}
+$('tryScan').onclick=async()=>{
+ const current=generation
+ $('tryScan').disabled=true
+ try{
+  const response=await fetch('./mixed-scan.pdf')
+  if(!response.ok)throw Error('Sample unavailable. Please retry.')
+  const f=new File([await response.blob()],'Sample scan.pdf',{type:'application/pdf'})
+  if(current!==generation)return
+  $('scope').value='nbfc'
+  await importDocument(f)
+ }catch(error){if(current===generation)$('status').textContent=error.message}
+ finally{$('tryScan').disabled=false}
+}
+async function importDocument(f){
+$('clear').click();let current=generation
 try{
 if(f.size>3000000)throw Error('Maximum file size is 3 MB.')
 let content,scans=[]
 if(hosted&&/\.pdf$/i.test(f.name)){
  $('status').textContent='Reading PDF in your browser…'
- content=await extractLocal(f)
+ const parsed=await extractLocal(f,$('forceScan').checked,()=>generation===current)
+ content=parsed.content;scans=parsed.scans
 }else if(pdf&&/\.pdf$/i.test(f.name)){
 $('status').textContent='Reading PDF and checking for scanned pages…'
 let res=await fetch('/extract',{method:'POST',headers:{'Content-Type':'application/pdf'},body:f})

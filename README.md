@@ -4,13 +4,23 @@
 
 Find relevant passages across 12 RBI digital lending topics or 5 DPDP notice readiness topics. Expand a finding to see its source, select **Locate in source** to highlight the passage, then record a human assessment. The app flags conflicting statements for review. It cannot certify compliance.
 
+### Version 0.8
+
+**Try the scan demo** · Open the live site and choose **Try a scanned PDF**. The first page has selectable text. The second is a scanned image. Expand Consent withdrawal and choose Locate in source to see the recognised passage. Compare it with the [sample PDF](docs/mixed-scan.pdf).
+
+**English OCR in the browser** · Pages without text trigger on-device OCR. If a scan has only a page number or a broken text layer, enable Force English OCR before importing it. The first scan loads roughly 7 MB of same-origin assets. No document upload is required. Limits are 3 MB, 30 PDF pages and eight OCR pages per import. Check negations, names and numbers against the original. Printed English on a clean scan is the tested case. Handwriting and other languages remain unverified.
+
+**Local AI comparison** · [Read the 0.5B versus 1.5B trials](evaluation/model-comparison.md). Use the local Python server to run a GGUF. The website never downloads these model weights.
+
+**Browser checks** · Run python test_pages.py with Playwright and Chromium installed. The test rejects off-origin requests and non-GET traffic, checks that normal PDFs skip OCR assets, then tests mixed input, forced rescanning and source page numbers.
+
 ### Version 0.7
 
 [Watch the 48-second walkthrough](./docs/RegLens-Walkthrough.mp4) · [Public policy checks and local model results](evaluation/field-check.md)
 
 **Compare policies** · Select Set as baseline. Edit a clause or import a replacement, keep the same review type and screen again. Expand a changed topic to inspect before and after excerpts. Comparison covers status, conflict flags and up to five distinct excerpts per topic, not every edit. Clearing the editor keeps the baseline until you remove it or reload. Exported reports can include both versions.
 
-**Scanned documents** · Start the local server below. Install Poppler and Tesseract with English language data. Verify that pdftoppm and tesseract are on PATH. Import a PDF with up to eight image-only pages. The server reads native text first and uses OCR only on pages with no extracted text. Pages with a small text layer may still need manual transcription. Check names, dates and negations before using findings. GitHub Pages supports text PDFs and TXT. Standalone HTML accepts pasted text and TXT.
+**Scanned documents** · Start the local server below. Install Poppler and Tesseract with English language data. Verify that pdftoppm and tesseract are on PATH. Import a PDF with up to eight image-only pages. The server reads native text first and uses OCR only on pages with no extracted text. Pages with a small text layer may still need manual transcription. Check names, dates and negations before using findings. GitHub Pages now supports scanned and text PDFs and TXT. Standalone HTML accepts pasted text and TXT.
 
 **Local model trial** · Optionally install llama-cpp-python 0.3.38 and use a trusted local GGUF. Run python check_model.py PATH_TO_GGUF for three synthetic examples. Set REGLENS_GGUF to an absolute model path before starting the server to enable this adapter instead of Ollama. Model weights are excluded. The tested small model abstained after disagreements on all three examples. Keep model advice optional.
 
@@ -43,13 +53,13 @@ flowchart TD
 
 ### GitHub Pages and Docker
 
-The static demo runs inside a browser. PDF.js 5.6.205 is included under docs/vendor with its Apache 2.0 license. Text PDFs are processed on the device. No model download is initiated. If the browser exposes an already available Prompt API model, an optional two-pass review button appears. Both calls use the same model in separate sessions. Support requires agreement on decision and excerpt. Simulated responses were tested. Actual model quality is unverified. Use synthetic or redacted documents only.
+The static demo runs inside a browser. PDF.js 5.6.205 is included under docs/vendor with its Apache 2.0 license. Text PDFs are processed on the device. English OCR assets load on demand. No language model download is initiated. If the browser exposes an already available Prompt API model, an optional two-pass review button appears. Both calls use the same model in separate sessions. Support requires agreement on decision and excerpt. Simulated responses were tested. Actual model quality is unverified. Use synthetic or redacted documents only.
 
 To serve the same demo locally, run `python -m http.server 8144 --directory docs --bind 127.0.0.1` then open http://127.0.0.1:8144/. Alternatively run `docker build -t reglens .` then `docker run --rm -p 127.0.0.1:8144:8144 reglens`. The container serves the static app only. The separate FastAPI service below supports Python PDF parsing and Ollama.
 
 ### Plain HTML alternative
 
-Open the generated RegLens-v0.7.html for TXT or pasted text in a modern browser. No install or paid service needed. Choose a review type, load the sample, expand a finding and select **Locate in source**. Edit the text and screen again. Try “You may take back permission.” under RBI consent withdrawal. Reports contain verbatim text and may be sensitive. Screening aid only. Seek qualified legal advice before acting.
+Open the generated RegLens-v0.8.html for TXT or pasted text in a modern browser. No install or paid service needed. Choose a review type, load the sample, expand a finding and select **Locate in source**. Edit the text and screen again. Try “You may take back permission.” under RBI consent withdrawal. Reports contain verbatim text and may be sensitive. Screening aid only. Seek qualified legal advice before acting.
 
 ## Review scope as of 1 January 2027
 

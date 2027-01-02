@@ -1,5 +1,5 @@
 const source='https://rbi.org.in/notifications/reserve-bank-india-non-banking-financial-companies-credit-facilities-directions-2025-updated-july-15-2026-12957'
-const version='NBFC • Chapter III • July 2026 / v0.7'
+const version='NBFC • Chapter III • July 2026 / v0.8'
 const rules=[
 ['C01','13(1)','Consent before collection',/collect/i,/explicit consent/i,/before|prior/i,'Check the consent screen, necessity and audit trail.'],
 ['C02','13(1)','Phone resource access',/contact list|address book|call logs?|telephony|media files/i,/access|read|collect/i,null,'Inspect actual permissions, including media and call history. Review denials in context.'],
@@ -108,7 +108,7 @@ function signals(q){
  C03:choices&&/consent|information|collection|data\b|categor|field|details|permission/i.test(q)&&!/deny access|decline.*loan application/i.test(q),
  C04:withdraw,
  C05:/delet|eras|forget|wip|remov|purge/i.test(q)&&(data||/account/i.test(q))&&/request|ask|tell us|you (?:can|may)|write|contact|right to|would like to|at your|on demand|want|wish/i.test(q),
- C06:(handoff||/shar|disclos|transfer|send|receive|pass on|provid.* to |transmit|release/i.test(q))&&(third||data&&permission)&&!/referral code|interest rate/i.test(q),
+ C06:(handoff||/shar|disclos|transfer|send|receive|pass on|\bprovid(?:e|es|ing|ed)\b(?!\s+by\b)(?:(?!\blinks?\s+to\b).){0,100}\bto\b|transmit|release/i.test(q))&&(third||data&&permission)&&!/referral code|interest rate/i.test(q),
  S01:storage&&categories,
  S02:duration&&(!/expiry/i.test(q)||storage||/\b(?:days?|weeks?|months?|years?|until|retention)\b/i.test(q))&&(storage||data||/retention|years? after (?:cessation|termination|closure|maturity)|tenure of (?:the )?relationship/i.test(q))&&!/interest rate|loan term|loan tenure/i.test(q),
  S03:/\buse[ds]?\b|usag|processing|employ|utili[sz]|exploit|purpose/i.test(q)&&(data||/solely|limited to|restricted to|exclusively/i.test(q))&&/only|solely|restrict|limited|exclusiv|never|not |marketing|purposes?|prohibit/i.test(q),
